@@ -85,7 +85,12 @@ def structured_invoke(
                 schema,
                 method="function_calling",
             )
-            return structured.invoke(messages)
+            result = structured.invoke(messages)
+            if not isinstance(result, schema):
+                raise RuntimeError(
+                    f"Model returned no structured {schema.__name__} output."
+                )
+            return result
         except Exception as exc:
             errors.append(f"{model_name}: {type(exc).__name__}: {exc}")
 

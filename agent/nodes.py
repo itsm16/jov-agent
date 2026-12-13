@@ -45,16 +45,6 @@ MIN_POSTINGS = 5
 MAX_TOOL_ROUNDS = 2
 MAX_TOOL_CALLS = 4
 
-BROAD_ROLES = {
-    "engineer",
-    "developer",
-    "manager",
-    "analyst",
-    "designer",
-    "scientist",
-    "consultant",
-}
-
 CURRENCY_BY_COUNTRY = {
     "in": "INR",
     "us": "USD",
@@ -63,58 +53,6 @@ CURRENCY_BY_COUNTRY = {
     "ca": "CAD",
     "sg": "SGD",
 }
-
-COUNTRY_HINTS = {
-    "us": (
-        "united states",
-        "usa",
-        "u.s.",
-        "texas",
-        "california",
-        "new york",
-        "seattle",
-        "boston",
-        "chicago",
-        "austin",
-        "san francisco",
-        "los angeles",
-        "denver",
-        "atlanta",
-    ),
-    "gb": (
-        "united kingdom",
-        "uk",
-        "london",
-        "manchester",
-        "edinburgh",
-        "england",
-        "scotland",
-    ),
-    "in": (
-        "india",
-        "bangalore",
-        "bengaluru",
-        "mumbai",
-        "delhi",
-        "hyderabad",
-        "pune",
-        "chennai",
-        "gurgaon",
-        "noida",
-    ),
-    "au": ("australia", "sydney", "melbourne", "brisbane"),
-    "ca": ("canada", "toronto", "vancouver", "montreal"),
-    "sg": ("singapore",),
-}
-
-
-def _infer_country(*texts: str) -> str | None:
-    text = " ".join(part for part in texts if part).lower()
-    for code, hints in COUNTRY_HINTS.items():
-        if any(hint in text for hint in hints):
-            return code
-    return None
-
 
 def _split_request(request: str) -> tuple[str, str]:
     parts = [part.strip() for part in request.split(",")]
@@ -129,15 +67,10 @@ def _fallback_clarity(state: ScoutState) -> ClarityAssessment:
     role, location = _split_request(request)
     if not location:
         location = preferences.get("default_location", "")
-    country = (
-        _infer_country(request, location)
-        or preferences.get("country", "in")
-    )
-    clear = role.lower() not in BROAD_ROLES and bool(location)
+    country = preferences.get("country", "in")
+    clear = bool(location)
 
     questions: list[str] = []
-    if role.lower() in BROAD_ROLES:
-        questions.append(f"Which kind of {role} role do you mean?")
     if not location:
         questions.append("Which city or country should I search?")
 
@@ -166,11 +99,7 @@ def _fallback_plan(state: ScoutState) -> SearchPlan:
         or preferences.get("default_location")
         or _split_request(state.get("request", ""))[1]
     )
-    country = (
-        _infer_country(state.get("request", ""), location)
-        or clarity.get("country")
-        or preferences.get("country", "in")
-    )
+    country = clarity.get("country") or preferences.get("country", "in")
     return SearchPlan(
         titles=[role or "jobs"],
         location=location or "remote",
@@ -241,15 +170,7 @@ def assess_clarity(state: ScoutState) -> dict:
             or fallback.location
         )
         data["country"] = data.get("country") or preferences.get("country", "in")
-        inferred_country = _infer_country(
-            state.get("request", ""),
-            data.get("location", ""),
-        )
-        if inferred_country and (
-            not data.get("country")
-            or (data.get("country") == "in" and inferred_country != "in")
-        ):
-            data["country"] = inferred_country
+
         return {
             "clarity": data,
             "run_notes": [
@@ -271,14 +192,12 @@ def route_after_assess(state: ScoutState) -> str:
         return "plan_search"
     if rounds >= MAX_CLARIFICATION_ROUNDS:
         return "plan_search"
-    if clarity.get("questions"):
-        return "clarify"
-    return "plan_search"
+    return "clarify"
 
 
 def clarify(state: ScoutState) -> dict:
     questions = state.get("clarity", {}).get("questions") or [
-        "What role and location should I search?"
+        "Which specific role and city or region should I search?"
     ]
     answer = interrupt(
         {
@@ -331,15 +250,11 @@ def plan_search(state: ScoutState) -> dict:
             max_tokens=600,
         )
         data = result.model_dump()
-        country_hint = (
-            _infer_country(state.get("request", ""), data.get("location", ""))
+        data["country"] = (
+            data.get("country")
             or state.get("clarity", {}).get("country")
+            or state.get("preferences", {}).get("country", "in")
         )
-        if country_hint and (
-            not data.get("country")
-            or (data.get("country") == "in" and country_hint != "in")
-        ):
-            data["country"] = country_hint
         return {
             "plan": data,
             "run_notes": [f"Planned search: {result.rationale}"],
@@ -460,8 +375,8 @@ def fetch_postings(state: ScoutState) -> dict:
         "default_location", ""
     )
     country = (
-        _infer_country(state.get("request", ""), location)
-        or plan.get("country")
+        plan.get("country")
+        or state.get("clarity", {}).get("country")
         or state.get("preferences", {}).get("country", "in")
     )
     max_days_old = int(plan.get("max_days_old", 30))
@@ -836,12 +751,7 @@ def finalize(state: ScoutState, runtime: Runtime) -> dict:
     preferences = state.get("preferences", {})
     user_id = state.get("user_id") or "demo"
     country = (
-        _infer_country(
-            state.get("request", ""),
-            plan.get("location", ""),
-            clarity.get("location", ""),
-        )
-        or plan.get("country")
+        plan.get("country")
         or clarity.get("country")
         or preferences.get("country", "in")
     )

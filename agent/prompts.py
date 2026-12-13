@@ -7,8 +7,9 @@ Decide whether the user's request has enough detail to search a jobs API.
 Rules:
 - A specific role plus a city or country is clear.
 - Broad titles such as Engineer, Developer, Manager, or Analyst alone are ambiguous.
-- Broad titles or Broad location (country or state names) , In such cases ask for title/ location again for clarity
-- A vague location such as "remote" or a whole country may still be usable, but note it.
+- Broad titles or broad locations such as country or state names are ambiguous; ask for a specific role and city.
+- A vague location such as "remote" may still be usable, but note it.
+- If clear is false, questions must contain at least one targeted question.
 - Ask at most three short questions, only for information that would materially change the search.
 - Use saved preferences when the request omits a location or country.
 - Return a normalised role, location, and two-letter country code.

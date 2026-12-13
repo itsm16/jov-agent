@@ -68,16 +68,20 @@ def render_brief(
     lines.extend(["", "## Caveats", ""])
     lines.extend(f"- {item}" for item in caveats)
 
+    listed = min(8, len(postings))
+    heading = (
+        f"## Top {listed} of {len(postings)} postings" if postings else "## Top postings"
+    )
     lines.extend(
         [
             "",
-            "## Top postings",
+            heading,
             "",
             "| Title | Company | Location | Salary |",
             "|---|---|---|---|",
         ]
     )
-    for posting in postings[:8]:
+    for posting in postings[:listed]:
         lines.append(
             "| "
             + " | ".join(
