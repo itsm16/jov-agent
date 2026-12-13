@@ -8,4 +8,12 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Secrets
 .env
+
+# Local CLI logs
+logs/
+samples/**/*.log
+
+next.md

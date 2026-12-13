@@ -225,6 +225,7 @@ def _save_run_artifacts(
         for name, payload in (
             ("plan.json", result.get("plan", {})),
             ("brief.json", result.get("brief", {})),
+            ("postings.json", postings),
             ("meta.json", meta),
         ):
             (root / name).write_text(
