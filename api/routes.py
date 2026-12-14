@@ -38,12 +38,36 @@ def _stats(values: dict) -> dict[str, int]:
     }
 
 
+POSTING_FIELDS = (
+    "id",
+    "title",
+    "company",
+    "location",
+    "salary_min",
+    "salary_max",
+    "currency",
+    "salary_is_predicted",
+    "created",
+    "redirect_url",
+    "contract_type",
+    "source",
+)
+
+
+def _postings(values: dict) -> list[dict[str, Any]]:
+    return [
+        {key: posting.get(key) for key in POSTING_FIELDS}
+        for posting in values.get("postings", [])
+    ]
+
+
 def _result(values: dict) -> dict[str, Any]:
     return {
         "brief_markdown": values.get("brief_markdown", ""),
         "brief": values.get("brief", {}),
         "analysis": values.get("analysis", {}),
         "stats": _stats(values),
+        "postings": _postings(values),
     }
 
 
