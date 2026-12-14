@@ -6,6 +6,18 @@ def _cell(value: object) -> str:
     return str(value or "").replace("|", "/").replace("\n", " ").strip()
 
 
+def _posting_link(posting: dict, label: str) -> str:
+    label = label.replace("[", "\\[").replace("]", "\\]")
+    url = _cell(posting.get("redirect_url"))
+    if not url:
+        return label
+    return f"[{label}]({url})"
+
+
+def _posting_title(posting: dict) -> str:
+    return _posting_link(posting, _cell(posting.get("title")) or "Untitled")
+
+
 def _posting_salary(posting: dict) -> str:
     low = posting.get("salary_min")
     high = posting.get("salary_max")
@@ -17,6 +29,40 @@ def _posting_salary(posting: dict) -> str:
     if low is not None and high is not None:
         return f"{format_money(low, currency)}–{format_money(high, currency)}"
     return format_money(low if low is not None else high, currency)
+
+
+def render_postings(postings: list[dict]) -> str:
+    heading = f"# All {len(postings)} openings" if postings else "# Openings"
+    lines = [
+        heading,
+        "",
+        "| # | Title | Company | Location | Salary |",
+        "|---|---|---|---|---|",
+    ]
+    for index, posting in enumerate(postings, start=1):
+        lines.append(
+            "| "
+            + " | ".join(
+                [
+                    _posting_link(posting, str(index)),
+                    _posting_title(posting),
+                    _cell(posting.get("company")),
+                    _cell(posting.get("location")),
+                    _cell(_posting_salary(posting)),
+                ]
+            )
+            + " |"
+        )
+    if not postings:
+        lines.append("| - | No postings found | - | - | - |")
+    return "\n".join(lines).strip() + "\n"
+
+
+def compose_postings_brief(postings: list[dict], brief_markdown: str) -> str:
+    return (
+        f"{render_postings(postings).rstrip()}\n\n---\n\n"
+        f"{brief_markdown.strip()}\n"
+    )
 
 
 def render_brief(
@@ -67,35 +113,6 @@ def render_brief(
 
     lines.extend(["", "## Caveats", ""])
     lines.extend(f"- {item}" for item in caveats)
-
-    listed = min(8, len(postings))
-    heading = (
-        f"## Top {listed} of {len(postings)} postings" if postings else "## Top postings"
-    )
-    lines.extend(
-        [
-            "",
-            heading,
-            "",
-            "| Title | Company | Location | Salary |",
-            "|---|---|---|---|",
-        ]
-    )
-    for posting in postings[:listed]:
-        lines.append(
-            "| "
-            + " | ".join(
-                [
-                    _cell(posting.get("title")),
-                    _cell(posting.get("company")),
-                    _cell(posting.get("location")),
-                    _cell(_posting_salary(posting)),
-                ]
-            )
-            + " |"
-        )
-    if not postings:
-        lines.append("| No postings found | - | - | - |")
 
     lines.extend(["", "## Evidence", ""])
     if evidence:

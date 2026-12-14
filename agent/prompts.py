@@ -58,6 +58,8 @@ BRIEF_SYSTEM = """You write concise hiring-market briefs from supplied evidence.
 Use only the analysis and postings in the prompt. Do not invent salaries, skills, or trends.
 
 Rules:
+- Write narrative fields only. Never render a posting table or repeat the full
+  posting list; the app renders all postings separately.
 - Summarise the evidence in plain language.
 - Salary must state the currency, sample size, and whether predicted salaries were excluded.
 - Skills must come from the analysis.
@@ -87,5 +89,6 @@ def brief_user(analysis: dict, top_postings: list[dict], role: str, location: st
         f"Role: {role}\n"
         f"Location: {location}\n"
         f"Analysis: {json.dumps(analysis, ensure_ascii=False, indent=2)}\n"
-        f"Postings: {json.dumps(compact_postings, ensure_ascii=False, indent=2)}"
+        f"Top evidence postings (the full list is rendered separately): "
+        f"{json.dumps(compact_postings, ensure_ascii=False, indent=2)}"
     )
