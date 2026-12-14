@@ -371,6 +371,7 @@ def _validate_postings(raw_items: list[dict]) -> tuple[list[dict], list[str]]:
 def fetch_postings(state: ScoutState) -> dict:
     plan = state.get("plan", {})
     titles = plan.get("titles") or [state.get("request", "jobs")]
+    primary_title = titles[0]
     location = plan.get("location") or state.get("preferences", {}).get(
         "default_location", ""
     )
@@ -406,9 +407,14 @@ def fetch_postings(state: ScoutState) -> dict:
     jobs_source = "adzuna" if adzuna_mode else "fake"
 
     if is_llm_configured():
+        search_target = (
+            f"Search for this role: {primary_title}. "
+            if adzuna_mode
+            else f"Search for these roles: {titles}. "
+        )
         prompt = (
-            f"Search for these roles: {titles}. "
-            f"Location: {location}. Country: {country}. "
+            search_target
+            + f"Location: {location}. Country: {country}. "
             f"Maximum posting age: {max_days_old} days. "
             f"Target {target_postings} postings; request {results_per_page} "
             f"results per search. "
@@ -438,12 +444,14 @@ def fetch_postings(state: ScoutState) -> dict:
                     call_id = call.get("id") or f"call-{tool_calls}"
                     args = _normalize_tool_args(
                         call.get("args", {}),
-                        title=titles[0],
+                        title=primary_title,
                         location=location,
                         country=country,
                         max_days_old=max_days_old,
                         results_per_page=results_per_page,
                     )
+                    if adzuna_mode:
+                        args["what"] = primary_title
                     args["page"] = 1
                     args["results_per_page"] = results_per_page
                     try:
@@ -492,7 +500,7 @@ def fetch_postings(state: ScoutState) -> dict:
         and not (adzuna_mode and tool_calls > 0)
     ):
         fallback_titles = (
-            titles[:1] if adzuna_mode or pages_needed > 1 else titles[:3]
+            [primary_title] if adzuna_mode or pages_needed > 1 else titles[:3]
         )
         for title in fallback_titles:
             args = _normalize_tool_args(
@@ -547,7 +555,7 @@ def fetch_postings(state: ScoutState) -> dict:
                 break
             args = _normalize_tool_args(
                 {},
-                title=titles[0],
+                title=primary_title,
                 location=location,
                 country=country,
                 max_days_old=max_days_old,
