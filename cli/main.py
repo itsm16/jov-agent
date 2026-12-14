@@ -10,6 +10,7 @@ from langgraph.types import Command
 from agent.adzuna import jobs_source
 from agent.graph import build_graph
 from agent.llm import get_model_name, is_llm_configured
+from agent.render import compose_postings_brief
 from cli.log import RunLog
 
 
@@ -125,8 +126,9 @@ def run_once(
 
 
 def _print_result(result: dict, log: RunLog) -> None:
+    postings = result.get("postings", [])
     brief_markdown = result.get("brief_markdown", "No brief was produced.")
-    log.echo("\n" + brief_markdown.rstrip())
+    log.echo("\n" + compose_postings_brief(postings, brief_markdown).rstrip())
 
     notes = result.get("run_notes", [])
     if notes:
@@ -141,7 +143,6 @@ def _print_result(result: dict, log: RunLog) -> None:
             log.echo(f"  - {error}")
 
     attempts = result.get("attempts", [])
-    postings = result.get("postings", [])
     stats = {
         "tool_calls": len(attempts),
         "unique_postings": len(postings),
@@ -233,7 +234,10 @@ def _save_run_artifacts(
                 encoding="utf-8",
             )
         (root / "brief.md").write_text(
-            result.get("brief_markdown", ""),
+            compose_postings_brief(
+                postings,
+                result.get("brief_markdown", ""),
+            ),
             encoding="utf-8",
         )
         log.echo(f"Saved sample run to {root}")
