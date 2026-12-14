@@ -1,0 +1,30 @@
+{
+  "saved_at": "2026-12-13T15:08:45.512087+00:00",
+  "request": "Engineer, Texas",
+  "thread_id": "cli-demo-2deb6bdf",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "jobs_source": "fake",
+  "target_postings": 20,
+  "auto_approve": false,
+  "stats": {
+    "tool_calls": 2,
+    "unique_postings": 20,
+    "broaden_rounds": 0
+  },
+  "run_notes": [
+    "No saved preferences; using defaults.",
+    "Clarity check: needs clarification.",
+    "Received clarification answers.",
+    "Clarity check: clear.",
+    "Planned search: Search for civil engineering roles in Kochi, India.",
+    "Plan rejected by user.",
+    "Planned search: Search for civil engineer roles in Kochi, India, using two title variants to capture relevant postings.",
+    "Plan approved by user.",
+    "Model selected 2 tool call(s) and returned 40 postings.",
+    "Analysed 20 unique postings; confidence is High.",
+    "Wrote the market brief with the model.",
+    "Run complete.",
+    "Saved preferences to Store for the next run."
+  ],
+  "errors": []
+}

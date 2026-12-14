@@ -1,10 +1,10 @@
 # API surface
 
-Status: planned, not implemented yet.
+Status: implemented in `server/main.py` and `server/api/`.
 
-The API will expose the same graph that the CLI already runs. The shared state, nodes,
-models, tool, analysis, and brief live in `server/agent/`. This file describes only the
-HTTP surface and the lifecycle differences from the CLI.
+The API exposes the same graph that the CLI runs. The shared state, nodes, models, tool,
+analysis, and brief live in `server/agent/`. This file describes only the HTTP surface
+and the lifecycle differences from the CLI.
 
 Shared behaviour is in [`01-shared-agent.md`](./01-shared-agent.md).
 
@@ -19,7 +19,7 @@ server/
     runtime.py       one compiled graph, saver, and store
 ```
 
-`runtime.py` should build the graph once at process start, not once per request.
+`runtime.py` builds the graph once at process start, not once per request.
 
 ```text
 startup
@@ -39,7 +39,6 @@ requests reuse the same compiled graph
 | `POST` | `/api/runs` | Start a run |
 | `POST` | `/api/runs/{thread_id}/resume` | Resume a paused run |
 | `GET` | `/api/runs/{thread_id}` | Read current run state |
-| `GET` | `/api/runs/{thread_id}/events` | Optional SSE event stream |
 | `GET` | `/api/health` | Model and jobs-tool readiness |
 
 ## Start a run
@@ -110,12 +109,23 @@ Content-Type: application/json
       "tool_calls": 1,
       "unique_postings": 6,
       "broaden_rounds": 0
-    }
+    },
+    "postings": [
+      {
+        "id": "fake-001",
+        "title": "...",
+        "company": "..."
+      }
+    ]
   },
   "run_notes": [],
   "errors": []
 }
 ```
+
+`result.brief_markdown` is the narrative brief only. `result.postings` contains every
+kept posting with its ID, title, company, location, salary fields, source, and redirect
+URL. The client renders the postings before the brief.
 
 ## Resume a run
 
@@ -150,7 +160,8 @@ Plan approval uses the same endpoint:
 }
 ```
 
-The graph already handles a rejection by replanning once.
+A rejection returns to `plan_search` with the feedback. After two approval attempts,
+the graph proceeds so the run cannot loop forever.
 
 ## Read run state
 
@@ -164,30 +175,33 @@ Returns:
 - the latest interrupt, if paused
 - the current plan
 - note and error lists
-- final brief and analysis when complete
+- final postings, narrative brief, and analysis when complete
 
 This lets a browser refresh and recover without remembering the last response body.
 
-## SSE stream
+## Thread lifecycle and run flow
 
-Optional but useful for the live demo:
+1. `POST /api/runs` creates `run-<uuid>` and invokes the compiled graph with that
+   `thread_id` in `config["configurable"]`.
+2. If the graph needs clarification or approval, it stops at `interrupt()`.
+   `InMemorySaver` holds the thread state, and the HTTP response returns `status:
+   "paused"` with the interrupt payload.
+3. `POST /api/runs/{thread_id}/resume` invokes the same graph with the same
+   `thread_id` and `Command(resume=...)`. An unknown thread returns `404`; a thread
+   that is not paused returns `409`.
+4. After approval, `fetch_postings` asks the model to choose `search_jobs` arguments.
+   Python executes the tool, with deterministic fallback if the model fails or returns
+   no tool call.
+5. Python paginates toward the target, validates and deduplicates postings, and keeps
+   the target count (20 by default, up to 200, or fewer when the source runs out).
+6. The complete response contains every kept posting in `result.postings` and the
+   narrative-only brief in `result.brief_markdown`. `write_brief` received the
+   deterministic analysis and a compact top-8 evidence subset, not all posting rows.
+7. `GET /api/runs/{thread_id}` returns the same state after a refresh or reconnect.
 
-```http
-GET /api/runs/run-7f3a/events
-```
-
-Suggested event names:
-
-| Event | Data |
-|---|---|
-| `note` | One run note |
-| `interrupt` | Same payload as the paused response |
-| `brief` | Final Markdown and structured brief |
-| `done` | Final status and stats |
-| `error` | Recoverable or terminal error |
-
-A simple first implementation can return synchronous JSON only and add SSE after the
-core endpoints work.
+The current API is synchronous: each invoke returns JSON when it completes or pauses.
+There is no SSE endpoint in this build. Threads are isolated graph state, not free-form
+chat sessions.
 
 ## Health
 
@@ -219,7 +233,7 @@ Recoverable issues such as one bad posting or one failed tool call stay in
 
 ## Checkpoint and Store lifecycle
 
-The first API version will use:
+The API uses:
 
 - `InMemorySaver` for paused threads
 - `InMemoryStore` for preferences
@@ -230,9 +244,9 @@ Consequences:
 - a second worker cannot see the first worker's threads
 - the demo must run with one worker
 
-If the demo needs to survive a restart, replace the saver with `SqliteSaver` and keep the
-same graph code. If multiple workers are needed, move the Store and checkpointer to a
-shared backend.
+To survive a restart, replace the saver with a durable checkpointer and keep the same
+graph code. If multiple workers are needed, move the Store and checkpointer to a shared
+backend.
 
 ## What is different from the CLI
 
@@ -242,18 +256,18 @@ shared backend.
 | Questions | Terminal prompts | Interrupt JSON returned to client |
 | Approval | Terminal `input()` | Interrupt JSON plus resume endpoint |
 | Resume | Loop inside one process | Separate HTTP request with `thread_id` |
-| Output | Printed Markdown | JSON fields and optional SSE |
+| Output | Printed postings and brief | JSON fields including `result.postings` |
 | State recovery | Not needed | `GET /api/runs/{thread_id}` |
 | Concurrency | One user, one process | Multiple threads, one worker for demo |
-| Auth | None | Later, before deployment |
+| Auth | None | None in the assessment build |
 
 ## API acceptance criteria
 
 1. Starting a clear request returns a completed brief or a plan-approval interrupt.
 2. Starting a vague request returns a clarification interrupt.
 3. Resuming clarification continues the same thread.
-4. Rejecting a plan replans once and then proceeds.
+4. Rejecting a plan returns to planning; after two approval attempts it proceeds.
 5. Resuming a completed or unknown thread returns `404` or `409`, not a crash.
 6. Health reports whether NIM and Adzuna are configured.
 7. The response never includes the NIM key or Adzuna secret.
-8. The final response contains the same Markdown the CLI prints.
+8. The final response contains the same postings and narrative brief the CLI prints.

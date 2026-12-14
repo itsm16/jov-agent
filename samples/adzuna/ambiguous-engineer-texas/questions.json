@@ -1,0 +1,17 @@
+{
+  "request": "Engineer, Texas",
+  "questions": [
+    {
+      "question": "What specific type of engineer are you looking for (e.g., software, mechanical, civil, electrical)?",
+      "answer": "software"
+    },
+    {
+      "question": "Which city in Texas (e.g., Austin, Dallas, Houston, San Antonio)?",
+      "answer": "bangalore,in"
+    },
+    {
+      "question": "Did you mean Texas, USA (country code US) or a different location?",
+      "answer": "do it for india"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 # Misc FAQ
 
 Short answers to recurring setup and run questions. The main commands are in
-[`../README.md`](../README.md).
+[`../README.md`](../README.md). Full references live in [`api.md`](api.md) and
+[`cli.md`](cli.md).
 
 ## Which jobs source is used?
 
@@ -46,10 +47,12 @@ The model decides whether a role or location is too broad, so there is no fixed
 list of countries, states, or cities. Regenerate old samples to capture the new
 Q&A.
 
-## Why does the brief show only eight postings?
+## Does the brief list every posting?
 
-The Markdown brief is a summary, not the full result set. `postings.json` in the
-sample directory contains all fetched postings.
+The brief itself is narrative only. Every fetched posting is rendered
+deterministically in a numbered table, placed before the brief in the client
+and in `brief.md`. Each number and title links to its source listing.
+`postings.json` remains the machine-readable copy with the full posting records.
 
 ## Why does `--postings 200` use four Adzuna calls?
 
@@ -118,11 +121,21 @@ postings.json
 meta.json
 ```
 
-`postings.json` contains every fetched posting. The Markdown brief intentionally
-lists only the top eight, so it is not the full result set.
+`postings.json` contains every fetched posting. `brief.md` renders those
+postings first, with numbered rows and source links, then appends the narrative
+brief.
 
 Logs are local run transcripts, so they go in `logs/`, which is git-ignored.
 `samples/**/*.log` is also ignored as a safety net.
+
+## How do I test the deployed API?
+
+Use the live URL and the `curl` examples in
+[`Test the deployed API`](../README.md#test-the-deployed-api). Start with
+`/api/health`, then test a clear request, an ambiguous request, and a resume.
+The current Render deployment uses the fake jobs source, so those calls do not
+consume Adzuna quota. The first request after idle may take up to about 90
+seconds.
 
 ## Why does the API not write logs or samples?
 

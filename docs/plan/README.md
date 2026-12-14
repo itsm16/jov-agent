@@ -8,8 +8,7 @@ that surface.
 |---|---|---|
 | [`01-shared-agent.md`](./01-shared-agent.md) | State, graph, nodes, models, tools, analysis, memory, errors | Implemented in `server/agent` |
 | [`02-cli.md`](./02-cli.md) | Interactive CLI, run/resume loop, flags, output, Store demo | Implemented in `server/cli` |
-| [`03-api.md`](./03-api.md) | FastAPI endpoints, request/response contract, streaming, lifecycle | Planned |
-| [`04-delivery.md`](./04-delivery.md) | Evaluation mapping, phases, samples, tests, write-up, demo | Living checklist |
+| [`03-api.md`](./03-api.md) | FastAPI endpoints, request/response contract, lifecycle | Implemented in `server/api` |
 
 ## Shared rule
 

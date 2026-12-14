@@ -1,0 +1,32 @@
+{
+  "title": "Software Engineer Hiring Market Brief – Bangalore",
+  "summary": "The sample contains 20 unique Software Engineer postings in Bangalore from large technology employers (e.g., Amazon, AMD, Qualcomm, Western Digital, SanDisk, Fiserv, Target, Nordson). Seniority is spread across Senior (5), Mid/Unspecified (9), Lead/Principal (2), and Manager (4) roles. Almost all postings leave work mode unspecified (19 of 20); only one explicitly states on-site. Demand is assessed as High but with Low confidence and a Mixed outlook due to very thin evidence.",
+  "salary": "No usable salary band in UNKNOWN.",
+  "skills": [
+    "Agile",
+    "AWS"
+  ],
+  "demand": "High",
+  "outlook": "Mixed",
+  "recommendations": [
+    "Treat salary expectations as unknown; negotiate using external benchmarks.",
+    "Highlight Agile experience and AWS familiarity, the only skills that surfaced in this sample.",
+    "Clarify work-mode preferences early, since 19 of 20 postings do not specify remote/hybrid/on-site."
+  ],
+  "caveats": [
+    "No non-predicted salary data was available.",
+    "Only 0 of 20 postings supplied usable salary data.",
+    "Skill extraction yielded only two skills (Agile, AWS), each mentioned once – coverage is extremely limited.",
+    "Work-mode and seniority details are missing for most postings."
+  ],
+  "evidence": [
+    "5978013862",
+    "5984749641",
+    "5999173537",
+    "5983333587",
+    "5991074326",
+    "6001435434",
+    "5992088744",
+    "5972853441"
+  ]
+}

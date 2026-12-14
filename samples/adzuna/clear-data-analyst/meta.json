@@ -1,0 +1,27 @@
+{
+  "saved_at": "2026-12-13T14:17:01.684634+00:00",
+  "request": "Data Analyst, Bangalore",
+  "thread_id": "cli-demo-675a51e4",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "jobs_source": "adzuna",
+  "target_postings": 20,
+  "auto_approve": true,
+  "stats": {
+    "tool_calls": 1,
+    "unique_postings": 20,
+    "broaden_rounds": 0
+  },
+  "run_notes": [
+    "No saved preferences; using defaults.",
+    "Clarity check: clear.",
+    "Planned search: Search for Data Analyst positions in Bangalore, India.",
+    "Model selected 1 tool call(s) and returned 20 postings.",
+    "Analysed 20 unique postings; confidence is Medium.",
+    "Used deterministic brief fallback.",
+    "Run complete.",
+    "Saved preferences to Store for the next run."
+  ],
+  "errors": [
+    "Brief model failed: AttributeError: 'NoneType' object has no attribute 'evidence'"
+  ]
+}

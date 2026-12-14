@@ -135,8 +135,24 @@ Resume value:
 }
 ```
 
-A rejected plan goes back to `plan_search` once. After the retry limit, it proceeds so
-the run cannot loop forever.
+A rejected plan goes back to `plan_search` with the feedback. After two approval
+attempts, the graph proceeds so the run cannot loop forever.
+
+## After approval: fetch, output, and thread
+
+Approval does not start a new run. The CLI resumes the same `thread_id`; the graph
+continues at `fetch_postings`.
+
+1. The model chooses `search_jobs` arguments; Python executes the tool. If the model
+   fails or returns no tool call, Python calls the tool deterministically.
+2. Python paginates toward the target, validates rows with `JobPosting`, deduplicates
+   them, and keeps the target count. `--postings` controls the target (default 20,
+   capped at 200).
+3. The CLI prints every kept posting, then the narrative brief, using
+   `compose_postings_brief`.
+4. `write_brief` sends the deterministic analysis and a compact top-8 evidence subset
+   to the model. The full posting list is rendered from state, not by the model.
+5. The CLI keeps the graph and thread alive for the next interrupt or search.
 
 ## Store demonstration
 
@@ -165,12 +181,15 @@ acceptable for the local demo and matches the chosen first-phase scope.
 
 The CLI prints:
 
-1. The Markdown brief from `state["brief_markdown"]`.
-2. Run notes, including clarity, plan, tool calls, analysis, brief, and Store writes.
-3. Errors, if any.
-4. Stats: tool calls, unique postings, broaden rounds.
+1. Every fetched posting as a Markdown table from `render_postings`.
+2. The narrative brief from `state["brief_markdown"]`.
+3. Run notes, including clarity, plan, tool calls, analysis, brief, and Store writes.
+4. Errors, if any.
+5. Stats: tool calls, unique postings, broaden rounds.
 
-The brief is the same renderer the API will return later.
+The postings table and narrative brief are separated by `---`. The API returns the
+same posting list through `result.postings` and the same narrative through
+`result.brief_markdown`.
 
 ## What is different from the API
 
@@ -180,9 +199,9 @@ The brief is the same renderer the API will return later.
 | Present questions | `input()` prompts | Interrupt JSON response |
 | Present plan | Printed plan | Approval interrupt JSON |
 | Resume | `Command(resume=...)` in a loop | `POST /api/runs/{thread_id}/resume` |
-| Transport | Terminal text | JSON and optional SSE |
-| Process lifetime | One CLI process | Server process, possibly multiple workers |
-| Memory | Process-local `InMemoryStore` | Shared Store required for multi-worker use |
+| Transport | Terminal text | JSON responses |
+| Process lifetime | One CLI process | One API process for in-memory state |
+| Memory | Process-local `InMemorySaver` and `InMemoryStore` | Same, so a restart loses threads and preferences |
 | Errors | Printed after the run | HTTP status plus error body |
 
 ## Smoke tests
