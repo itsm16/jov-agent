@@ -1,6 +1,6 @@
 {
-  "title": "Data Analyst in Bangalore: market brief",
-  "summary": "Analysed 20 unique postings for Data Analyst in Bangalore. Demand is high and the outlook is positive. The strongest recurring skills are Analytics (5), SQL (3), Power BI (2), Python (1), Stakeholders (1).",
+  "title": "Data Analyst Hiring Market – Bangalore",
+  "summary": "The Bangalore data‑analyst market shows strong demand (High) with a positive outlook. Twenty unique postings were examined, but only two provided usable salary information, both non‑predicted. The median annual salary for those two postings is ₹15.2 L (range ₹1.45 L–₹1.6 L). Most roles are mid‑level or unspecified (16 of 20), with a minority senior (4). Work mode is predominantly unspecified (19) with one on‑site role. Core skills highlighted across postings are Analytics, SQL, Power BI, Python, and stakeholder communication. The limited salary data and predominance of mid‑level roles suggest a competitive but still growing market for data‑analyst talent in Bangalore.",
   "salary": "₹14.5L to ₹16.0L, median ₹15.2L (n=2, INR).",
   "skills": [
     "Analytics",
@@ -12,16 +12,26 @@
   "demand": "High",
   "outlook": "Positive",
   "recommendations": [
-    "Lead with Analytics and the other recurring skills in applications.",
-    "Use the reported salary band as a negotiation anchor, not as a guaranteed offer.",
-    "Open the top postings directly to verify requirements and recency."
+    "Prioritise candidates with proven SQL and Power BI experience, as these skills appear most frequently in postings.",
+    "Consider expanding recruitment outreach to mid‑level talent, which constitutes the majority of current openings.",
+    "Highlight opportunities for remote or hybrid work, given that 19 of 20 postings left work mode unspecified.",
+    "Monitor emerging demand for Python and stakeholder‑management skills as the market evolves."
   ],
   "caveats": [
+    "Only 2 of 20 postings supplied usable salary data; median figures may not represent the full market.",
+    "Sample size is small; salary ranges could shift with more data.",
+    "Work‑mode information is limited (19 unspecified), so flexibility assumptions are tentative.",
+    "Confidence in the analysis is rated Medium.",
     "Only 2 of 20 postings supplied usable salary data."
   ],
   "evidence": [
     "5987233012",
     "5997996462",
-    "5969568911"
+    "5969568911",
+    "5983734064",
+    "5989783492",
+    "5987239980",
+    "5972370915",
+    "5982300432"
   ]
 }

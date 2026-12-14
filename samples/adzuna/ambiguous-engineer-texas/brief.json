@@ -1,32 +1,30 @@
 {
   "title": "Software Engineer Hiring Market Brief – Bangalore",
-  "summary": "The sample contains 20 unique Software Engineer postings in Bangalore from large technology employers (e.g., Amazon, AMD, Qualcomm, Western Digital, SanDisk, Fiserv, Target, Nordson). Seniority is spread across Senior (5), Mid/Unspecified (9), Lead/Principal (2), and Manager (4) roles. Almost all postings leave work mode unspecified (19 of 20); only one explicitly states on-site. Demand is assessed as High but with Low confidence and a Mixed outlook due to very thin evidence.",
-  "salary": "No usable salary band in UNKNOWN.",
+  "summary": "The Bangalore market for Software Engineer roles shows high demand with 20 unique postings analysed. Salary data were available for only 4 of those postings (all non‑predicted), reporting a median annual compensation of roughly ₹21.3L, with a range from ₹1.25L to ₹3.0L. The majority of roles are mid‑level or unspecified (19 of 20), and most listings do not specify work mode (18 unspecified, 1 remote, 1 on‑site). Top requested skills include Agile (appearing in 5 postings) and, each once, Python, Azure, and Analytics. Overall outlook is positive, but the limited salary sample size cautions against over‑generalising pay trends.",
+  "salary": "₹12.5L to ₹30.0L, median ₹21.3L (n=4, INR).",
   "skills": [
     "Agile",
-    "AWS"
+    "Python",
+    "Azure",
+    "Analytics"
   ],
   "demand": "High",
-  "outlook": "Mixed",
+  "outlook": "Positive",
   "recommendations": [
-    "Treat salary expectations as unknown; negotiate using external benchmarks.",
-    "Highlight Agile experience and AWS familiarity, the only skills that surfaced in this sample.",
-    "Clarify work-mode preferences early, since 19 of 20 postings do not specify remote/hybrid/on-site."
+    "Prioritise candidates with Agile/Scrum experience, as it is the most frequently requested skill.",
+    "Consider a salary band of ₹1.25L–₹3.0L for mid‑level roles, but treat the median of ₹21.3L as indicative only due to the small sample (n=4).",
+    "Target roles that explicitly mention Python, Azure, or Analytics if those technologies are required for the position."
   ],
   "caveats": [
-    "No non-predicted salary data was available.",
-    "Only 0 of 20 postings supplied usable salary data.",
-    "Skill extraction yielded only two skills (Agile, AWS), each mentioned once – coverage is extremely limited.",
-    "Work-mode and seniority details are missing for most postings."
+    "Only 4 of the 20 postings supplied usable salary data; the median salary may not represent the full market.",
+    "Most postings did not disclose salary, and predicted salaries were excluded from the analysis.",
+    "Work mode was unspecified for the majority of listings, limiting conclusions about remote vs on‑site preferences.",
+    "Only 4 of 20 postings supplied usable salary data."
   ],
   "evidence": [
-    "5978013862",
-    "5984749641",
-    "5999173537",
-    "5983333587",
-    "5991074326",
-    "6001435434",
-    "5992088744",
-    "5972853441"
+    "6000046246",
+    "5993596811",
+    "6000046248",
+    "5994907441"
   ]
 }

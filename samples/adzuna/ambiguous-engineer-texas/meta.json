@@ -1,7 +1,7 @@
 {
-  "saved_at": "2026-12-13T15:20:53.336444+00:00",
+  "saved_at": "2026-12-14T14:10:44.720980+00:00",
   "request": "Engineer, Texas",
-  "thread_id": "cli-demo-9330a2ba",
+  "thread_id": "cli-demo-a0083087",
   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
   "jobs_source": "adzuna",
   "target_postings": 20,
@@ -16,10 +16,10 @@
     "Clarity check: needs clarification.",
     "Received clarification answers.",
     "Clarity check: clear.",
-    "Planned search: Search for software engineering roles in Bangalore, India, matching the clarified preferences.",
+    "Planned search: Search for recent Software Engineer openings in Bangalore, India.",
     "Plan approved by user.",
     "Model selected 1 tool call(s) and returned 20 postings.",
-    "Analysed 20 unique postings; confidence is Low.",
+    "Analysed 20 unique postings; confidence is Medium.",
     "Wrote the market brief with the model.",
     "Run complete.",
     "Saved preferences to Store for the next run."

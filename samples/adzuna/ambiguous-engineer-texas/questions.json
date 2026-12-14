@@ -2,16 +2,16 @@
   "request": "Engineer, Texas",
   "questions": [
     {
-      "question": "What specific type of engineer are you looking for (e.g., software, mechanical, civil, electrical)?",
+      "question": "What specific type of engineering role are you looking for (e.g., software engineer, mechanical engineer, civil engineer, electrical engineer)?",
       "answer": "software"
     },
     {
-      "question": "Which city in Texas (e.g., Austin, Dallas, Houston, San Antonio)?",
-      "answer": "bangalore,in"
+      "question": "Which city in Texas would you like to search in (e.g., Austin, Dallas, Houston, San Antonio)?",
+      "answer": "bangalore, india"
     },
     {
-      "question": "Did you mean Texas, USA (country code US) or a different location?",
-      "answer": "do it for india"
+      "question": "Your saved preferences show India as your country, but Texas is in the US. Should I search for jobs in Texas, US or did you mean a different location?",
+      "answer": "yes, in"
     }
   ]
 }
